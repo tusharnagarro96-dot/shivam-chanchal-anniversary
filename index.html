@@ -66,6 +66,7 @@ footer{background:#1c0b17;color:#d9c3ca;text-align:center;padding:2.5rem 1rem;fo
   <button class="shot" data-caption="Together, always"><img src="photos/photo-06.webp" alt="Shivam and Chanchal celebrating together" loading="lazy"><span>Together, always</span></button>
   <button class="shot" data-caption="The magic of the day"><img src="photos/photo-07.webp" alt="A magical wedding moment" loading="lazy"><span>The magic of the day</span></button>
   <button class="shot" data-caption="Hand in hand into forever"><img src="photos/photo-08.webp" alt="Shivam and Chanchal, newly married" loading="lazy"><span>Into forever</span></button>
+  <button class="shot" data-caption="A memory to treasure"><img src="photos/photo-09.webp" alt="Another beautiful memory of Shivam and Chanchal" loading="lazy"><span>A memory to treasure</span></button>
  </div>
 </div></section>
 <section class="wishes"><div class="wrap center">
@@ -76,7 +77,8 @@ footer{background:#1c0b17;color:#d9c3ca;text-align:center;padding:2.5rem 1rem;fo
 </div></section>
 </main>
 <footer><div>MADE WITH LOVE FOR SHIVAM &amp; CHANCHAL</div><div class="footer-heart">♡</div><div>May your happily-ever-after keep unfolding.</div></footer>
-<button class="music" id="music" aria-label="Toggle gentle background music">♫ <small id="music-label">Play music</small></button>
+<audio id="anniversary-audio" preload="none" loop><source src="music/falak-tak.mp3" type="audio/mpeg"></audio>
+<button class="music" id="music" aria-label="Play or pause Falak Tak">♫ <small id="music-label">Play Falak Tak</small></button>
 <div class="lightbox" id="lightbox"><button class="btn close" id="close">Close ×</button><img id="large" alt=""></div>
 <script>
 document.getElementById('reveal').addEventListener('click',()=>document.getElementById('wish').classList.toggle('show'));
@@ -84,9 +86,13 @@ const lightbox=document.getElementById('lightbox'),large=document.getElementById
 document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{large.src=b.querySelector('img').src;large.alt=b.dataset.caption;lightbox.classList.add('open')}));
 document.getElementById('close').addEventListener('click',()=>lightbox.classList.remove('open'));
 lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.classList.remove('open')});
-let audioCtx=null,master=null,playing=false,timer=null,step=0;
-const notes=[[261.63,329.63,392,523.25],[220,261.63,329.63,440],[174.61,220,261.63,349.23],[196,246.94,293.66,392]];
-function chord(){if(!playing||!audioCtx)return;const now=audioCtx.currentTime;notes[step%notes.length].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(i===0?.035:.018,now+.8);g.gain.exponentialRampToValueAtTime(.001,now+3.7);o.connect(g);g.connect(master);o.start(now);o.stop(now+3.8)});step++;timer=setTimeout(chord,3200)}
-document.getElementById('music').addEventListener('click',async()=>{const label=document.getElementById('music-label');if(!playing){audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();master=master||audioCtx.createGain();master.gain.value=.45;master.connect(audioCtx.destination);playing=true;label.textContent='Pause music';chord()}else{playing=false;clearTimeout(timer);if(audioCtx)await audioCtx.suspend();label.textContent='Play music'}});
+const anniversaryAudio=document.getElementById('anniversary-audio');
+document.getElementById('music').addEventListener('click',async()=>{
+ const label=document.getElementById('music-label');
+ if(anniversaryAudio.paused){
+  try{await anniversaryAudio.play();label.textContent='Pause music'}
+  catch(error){label.textContent='Tap to play'}
+ }else{anniversaryAudio.pause();label.textContent='Play Falak Tak'}
+});
 </script>
 </body></html>
