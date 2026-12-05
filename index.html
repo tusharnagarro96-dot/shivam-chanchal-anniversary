@@ -1,64 +1,79 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#30121c">
-<meta name="description" content="चंचल और शिवम के लिए तुषार की तरफ़ से एक छोटी-सी एनिवर्सरी सरप्राइज़।">
-<title>चंचल और शिवम · Happy Anniversary</title>
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+<meta name="description" content="An anniversary surprise for Chanchal and Shivam, from Tushar.">
+<title>Chanchal &amp; Shivam · Happy Anniversary</title>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="script.js?v=2" defer></script>
 </head>
 <body>
 <header class="hero">
-  <img class="hero-photo" src="photos/05.webp" alt="शिवम और चंचल शादी के जोड़े में" fetchpriority="high">
+  <img class="hero-photo" src="photos/05.webp" alt="Shivam and Chanchal in their wedding outfits" fetchpriority="high">
   <div class="hero-copy">
     <p class="eyebrow" lang="en">Happy Anniversary</p>
     <h1 lang="en">Chanchal <i>&amp;</i> Shivam</h1>
-    <p class="dedication">अपनी पंडित जी और उनके सीएसाब के नाम</p>
-    <a class="button" id="open" href="#letter">सरप्राइज़ खोलो <span aria-hidden="true">↓</span></a>
+    <p class="dedication">For our Pandit Ji and her C Saab</p>
+    <a class="button" id="open" href="#letter">Open the surprise &amp; play our song <span aria-hidden="true">↓</span></a>
   </div>
   <span class="spark a" aria-hidden="true">✦</span><span class="spark b" aria-hidden="true">✧</span>
 </header>
 <main>
   <section class="letter" id="letter" aria-labelledby="letter-title">
+    <div class="song-card" id="music-player">
+      <div><strong>Falak Tak</strong><span> The anniversary soundtrack</span></div>
+      <audio id="song" controls preload="metadata" loop aria-label="Falak Tak">
+        <source src="media/falak-tak.mp3" type="audio/mpeg">
+      </audio>
+      <p id="music-status" role="status" hidden></p>
+    </div>
     <div class="letter-frame">
       <div class="ornament" aria-hidden="true">❦</div>
-      <h2 id="letter-title">पंडित जी, ज़रा इधर देखो!</h2>
-      <p>बचपन में मेरी हर शरारत की रिपोर्ट मम्मी तक पहले पहुँचती थी। अब सीएसाब, आपकी बारी है। घर में मिठाई कम मिले तो पूछताछ से पहले अपना बहाना तैयार रखना!</p>
-      <p>और सीएसाब, शादी का एक नियम याद रखना। पंडित जी जब कहें “मुझे कुछ नहीं खाना”, तब अपने लिए जो मँगाओ, उसका एक एक्स्ट्रा ऑर्डर भी कर देना।</p>
-      <p>मज़ाक अपनी जगह, दीदी। तुम्हें और जीजू को साथ हँसते देखकर मुझे बड़ी खुशी होती है। दुआ है कि एक-दूसरे के साथ तुम्हें हमेशा घर जैसा सुकून मिले। खूब घूमो, खूब हँसो, और एक-दूसरे की प्लेट से आख़िरी निवाला प्यार से चुराते रहो।</p>
-      <p class="signature">ढेर सारा प्यार,<br><strong>तुम्हारा भाई तुषार</strong></p>
+      <h2 id="letter-title">Pandit Ji, C Saab, suno zara!</h2>
+      <p>Pandit Ji, you used to report every one of my childhood kaands to Mom before I could even come up with an excuse. C Saab, ab aapki baari. If the mithai box looks suspiciously empty, have your alibi ready.</p>
+      <p>C Saab, when Pandit Ji says “mujhe kuch nahi khana,” order extra fries. She’ll say “bas ek” and then finish half. Bhai ka tip, free of charge.</p>
+      <p>Roasting aside, Didi, seeing you and Jiju laugh together makes me genuinely happy. I hope you always find ghar wala sukoon in each other, especially after the longest days. Keep taking silly photos, making chai for each other, and stealing the last bite.</p>
+      <p>Also, that wedding entry? Full Bollywood. Pandit Ji absolutely ate, C Saab matched the vibe, and the rest of us were just happy to be in the frame.</p>
+      <p class="signature">Lots of love,<br><strong>Your brother, Tushar</strong></p>
     </div>
   </section>
   <section class="album" aria-labelledby="album-title">
     <p class="eyebrow" lang="en">The Wedding Album</p>
-    <h2 id="album-title">उस दिन की कुछ झलकियाँ</h2>
+    <h2 id="album-title">A few favourites from the big day</h2>
     <div class="gallery">
-      <a href="photos/01.webp"><img loading="lazy" src="photos/01.webp" alt="लाल शादी के जोड़े में मुस्कुराती चंचल"></a>
-      <a href="photos/02.webp"><img loading="lazy" src="photos/02.webp" alt="लाल छतरी के नीचे चंचल"></a>
-      <a href="photos/03.webp"><img loading="lazy" src="photos/03.webp" alt="जगमगाती फुलझड़ियों के बीच शादी का मंच"></a>
-      <a href="photos/04.webp"><img loading="lazy" src="photos/04.webp" alt="मंच पर हाथ उठाकर जश्न मनाते शिवम और चंचल"></a>
-      <a href="photos/05.webp"><img loading="lazy" src="photos/05.webp" alt="वरमाला पहने शिवम और चंचल"></a>
-      <a href="photos/06.webp"><img loading="lazy" src="photos/06.webp" alt="शादी की रस्म के दौरान शिवम और चंचल"></a>
-      <a href="photos/07.webp"><img loading="lazy" src="photos/07.webp" alt="मंच पर एक दूसरे की ओर देखते शिवम और चंचल"></a>
-      <a href="photos/08.webp"><img loading="lazy" src="photos/08.webp" alt="दुल्हन की मेहंदी और जोड़े के जुड़े हाथ"></a>
-      <a href="photos/09.webp"><img loading="lazy" src="photos/09.webp" alt="शादी के जोड़े में साथ खड़े चंचल और शिवम"></a>
+      <a href="photos/01.webp"><img loading="lazy" src="photos/01.webp" alt="Chanchal smiling in her red bridal outfit"></a>
+      <a href="photos/02.webp"><img loading="lazy" src="photos/02.webp" alt="Chanchal beneath a red bridal parasol"></a>
+      <a href="photos/03.webp"><img loading="lazy" src="photos/03.webp" alt="The wedding stage framed by sparklers"></a>
+      <a href="photos/04.webp"><img loading="lazy" src="photos/04.webp" alt="Shivam and Chanchal celebrating on the wedding stage"></a>
+      <a href="photos/05.webp"><img loading="lazy" src="photos/05.webp" alt="Shivam and Chanchal wearing wedding garlands"></a>
+      <a href="photos/06.webp"><img loading="lazy" src="photos/06.webp" alt="Shivam and Chanchal during a wedding ritual"></a>
+      <a href="photos/07.webp"><img loading="lazy" src="photos/07.webp" alt="Shivam and Chanchal looking at each other onstage"></a>
+      <a href="photos/08.webp"><img loading="lazy" src="photos/08.webp" alt="A close-up of bridal mehndi and the couple’s joined hands"></a>
+      <a href="photos/09.webp"><img loading="lazy" src="photos/09.webp" alt="Chanchal and Shivam standing together in their wedding outfits"></a>
     </div>
+  </section>
+  <section class="wishes" aria-labelledby="wishes-title">
+    <h2 id="wishes-title">Three wishes from Team Tushar</h2>
+    <ul>
+      <li>May the “bas five minutes” photo session always be worth the 73 photos.</li>
+      <li>May you have more late-night chai, spontaneous drives, and inside jokes that make zero sense to anyone else.</li>
+      <li>May you keep showing up for each other on the hard days and finding little reasons to celebrate the ordinary ones.</li>
+    </ul>
   </section>
   <section class="finale">
     <div class="ornament" aria-hidden="true">♡</div>
-    <h2>तुम दोनों हमेशा यूँ ही मुस्कुराते रहो।</h2>
-    <button class="button" id="celebrate" type="button">फिर से जश्न मनाएँ <span aria-hidden="true">✦</span></button>
+    <h2>Here’s to growing old and staying a little filmy.</h2>
+    <button class="button" id="celebrate" type="button">Throw more confetti <span aria-hidden="true">✦</span></button>
   </section>
 </main>
-<audio id="song" src="media/falak-tak.mp3" preload="none" loop></audio>
-<button class="music" id="music" type="button" aria-pressed="false" aria-label="Falak Tak बजाएँ"><span aria-hidden="true">♫</span> <span id="music-label">गाना बजाएँ</span></button>
-<dialog id="viewer" aria-label="शादी की तस्वीर">
-  <button class="close" type="button" aria-label="बंद करें">×</button>
-  <button class="previous" type="button" aria-label="पिछली तस्वीर">‹</button>
+<a class="music" href="#music-player"><span aria-hidden="true">♫</span> Music player</a>
+<dialog id="viewer" aria-label="Wedding photo">
+  <button class="close" type="button" aria-label="Close photo">×</button>
+  <button class="previous" type="button" aria-label="Previous photo">‹</button>
   <figure><img alt=""><figcaption></figcaption></figure>
-  <button class="next" type="button" aria-label="अगली तस्वीर">›</button>
+  <button class="next" type="button" aria-label="Next photo">›</button>
 </dialog>
 </body>
 </html>

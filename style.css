@@ -46,3 +46,12 @@ dialog button{position:absolute;background:transparent;border:0;color:var(--crea
 @keyframes fall{to{transform:translate(var(--drift),105vh) rotate(620deg)}}
 @media(max-width:620px){.hero{min-height:83svh}.hero-photo{object-position:51% 35%}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery a:last-child{grid-column:1/-1}.gallery a:last-child img{object-fit:contain;background:#240e15;aspect-ratio:5/4}.spark{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.song-card{max-width:690px;margin:0 auto 1.5rem;padding:1rem 1.35rem;background:var(--wine);color:var(--cream);border-radius:6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem;scroll-margin-top:1rem}
+.song-card strong{display:block;font-size:1.2rem;color:var(--gold)}
+.song-card span{font-size:.9rem}
+.song-card audio{width:min(100%,300px);height:45px}
+.song-card p{flex-basis:100%;margin:0;font-size:.95rem}
+.wishes{padding:3.5rem 1rem;background:var(--paper)}
+.wishes ul{max-width:690px;margin:0 auto;padding:0;list-style:none;display:grid;gap:.75rem}
+.wishes li{padding:.85rem 1rem;border-left:3px solid #a65158;background:#fff8eb;line-height:1.5}
+.music{text-decoration:none}

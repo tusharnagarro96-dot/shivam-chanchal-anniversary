@@ -1,23 +1,14 @@
 const song = document.querySelector('#song');
-const music = document.querySelector('#music');
-const musicLabel = document.querySelector('#music-label');
+const musicStatus = document.querySelector('#music-status');
 
-function syncMusic() {
-  const playing = !song.paused;
-  music.setAttribute('aria-pressed', String(playing));
-  music.setAttribute('aria-label', playing ? 'Falak Tak रोकें' : 'Falak Tak बजाएँ');
-  musicLabel.textContent = playing ? 'गाना रोकें' : 'गाना बजाएँ';
+function showMusicStatus(message) {
+  musicStatus.textContent = message;
+  musicStatus.hidden = !message;
 }
 
-function playSong() {
-  song.play().catch(syncMusic);
-}
-
-song.addEventListener('play', syncMusic);
-song.addEventListener('pause', syncMusic);
-music.addEventListener('click', () => {
-  if (song.paused) playSong();
-  else song.pause();
+song.addEventListener('playing', () => showMusicStatus(''));
+song.querySelector('source').addEventListener('error', () => {
+  showMusicStatus('The song could not load. Refresh the page and try again.');
 });
 
 function celebrate() {
@@ -41,7 +32,9 @@ function celebrate() {
 }
 
 document.querySelector('#open').addEventListener('click', () => {
-  playSong();
+  song.play().catch(() => {
+    showMusicStatus('Tap Play on the player above to start Falak Tak.');
+  });
   celebrate();
 });
 document.querySelector('#celebrate').addEventListener('click', celebrate);
