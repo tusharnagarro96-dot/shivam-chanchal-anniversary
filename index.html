@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#30121c">
 <meta name="description" content="An anniversary surprise for Chanchal and Shivam, from Tushar.">
 <title>Chanchal &amp; Shivam · Happy Anniversary</title>
-<link rel="stylesheet" href="style.css?v=2">
-<script src="script.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="script.js?v=3" defer></script>
 </head>
 <body>
 <header class="hero">
@@ -15,28 +15,21 @@
   <div class="hero-copy">
     <p class="eyebrow" lang="en">Happy Anniversary</p>
     <h1 lang="en">Chanchal <i>&amp;</i> Shivam</h1>
-    <p class="dedication">For our Pandit Ji and her C Saab</p>
+    <p class="dedication">For our Pandit Ji and her CA Sahab</p>
     <a class="button" id="open" href="#letter">Open the surprise &amp; play our song <span aria-hidden="true">↓</span></a>
   </div>
   <span class="spark a" aria-hidden="true">✦</span><span class="spark b" aria-hidden="true">✧</span>
 </header>
 <main>
   <section class="letter" id="letter" aria-labelledby="letter-title">
-    <div class="song-card" id="music-player">
-      <div><strong>Falak Tak</strong><span> The anniversary soundtrack</span></div>
-      <audio id="song" controls preload="metadata" loop aria-label="Falak Tak">
-        <source src="media/falak-tak.mp3" type="audio/mpeg">
-      </audio>
-      <p id="music-status" role="status" hidden></p>
-    </div>
-    <div class="letter-frame">
+    <div class="letter-frame" lang="hi-Latn">
       <div class="ornament" aria-hidden="true">❦</div>
-      <h2 id="letter-title">Pandit Ji, C Saab, suno zara!</h2>
-      <p>Pandit Ji, you used to report every one of my childhood kaands to Mom before I could even come up with an excuse. C Saab, ab aapki baari. If the mithai box looks suspiciously empty, have your alibi ready.</p>
-      <p>C Saab, when Pandit Ji says “mujhe kuch nahi khana,” order extra fries. She’ll say “bas ek” and then finish half. Bhai ka tip, free of charge.</p>
-      <p>Roasting aside, Didi, seeing you and Jiju laugh together makes me genuinely happy. I hope you always find ghar wala sukoon in each other, especially after the longest days. Keep taking silly photos, making chai for each other, and stealing the last bite.</p>
-      <p>Also, that wedding entry? Full Bollywood. Pandit Ji absolutely ate, C Saab matched the vibe, and the rest of us were just happy to be in the frame.</p>
-      <p class="signature">Lots of love,<br><strong>Your brother, Tushar</strong></p>
+      <h2 id="letter-title">Pandit Ji aur CA Sahab, zara suno!</h2>
+      <p>Pandit Ji, bachpan mein mere har kaand ki khabar Mummy tak aap hi pahunchati thi. Ab CA Sahab, aap sambhalo. Mithai ke dabbe se do laddoo kam nikle toh seedha hisaab maanga jayega!</p>
+      <p>Aur CA Sahab, jab Pandit Ji bolein, “Mujhe bhookh nahi hai,” tab bhi ek plate golgappe extra mangwa lena. Pehle bolengi “bas ek,” phir sookha papdi wala bhi inka. Bhai ki salah hai, yaad rakhna.</p>
+      <p>Waise shaadi mein aap dono ki entry dekh ke laga poori baraat ko side role mil gaya. Pandit Ji ka swag alag tha, aur CA Sahab ki smile bata rahi thi ki aaj ka hisaab-kitaab band hai.</p>
+      <p>Mazaak apni jagah, Didi. Aapko aur Jiju ko saath haste dekhkar dil khush ho jaata hai. Bhagwan kare aap dono ka pyaar aise hi bana rahe. Thake hue dinon mein ek doosre ke liye chai bana dena, aur achhe dinon mein bina kisi bahaane jalebi khaane nikal jaana. Aap dono ko shaadi ki saalgirah bahut bahut mubarak!</p>
+      <p class="signature">Dher saara pyaar,<br><strong>Tumhara bhai, Tushar</strong></p>
     </div>
   </section>
   <section class="album" aria-labelledby="album-title">
@@ -68,7 +61,11 @@
     <button class="button" id="celebrate" type="button">Throw more confetti <span aria-hidden="true">✦</span></button>
   </section>
 </main>
-<a class="music" href="#music-player"><span aria-hidden="true">♫</span> Music player</a>
+<audio id="song" preload="metadata" loop>
+  <source src="media/falak-tak.mp3" type="audio/mpeg">
+</audio>
+<button class="music" id="music" type="button" aria-label="Play Falak Tak" hidden><span aria-hidden="true">♫</span> <span id="music-label">Play music</span></button>
+<p class="music-status" id="music-status" role="status" hidden></p>
 <dialog id="viewer" aria-label="Wedding photo">
   <button class="close" type="button" aria-label="Close photo">×</button>
   <button class="previous" type="button" aria-label="Previous photo">‹</button>
