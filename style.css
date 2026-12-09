@@ -39,14 +39,22 @@ dialog img{display:block;margin:auto;max-width:100%;max-height:77dvh;object-fit:
 dialog figcaption{margin:.5rem 0;font-size:.95rem}
 dialog button{position:absolute;background:transparent;border:0;color:var(--cream);font-size:1.9rem;min-width:40px;min-height:40px;line-height:1}
 .close{right:0;top:0}.previous{left:0;top:48%}.next{right:0;top:48%}
-.confetti{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-.confetti i{position:absolute;left:var(--x);top:-1.5rem;background:var(--c);width:.48rem;height:.85rem;border-radius:90% 0;animation:fall var(--t) var(--d) linear both}
 @keyframes arrival{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes twinkle{from{opacity:.25;transform:scale(.75)}to{opacity:.95;transform:scale(1.12)}}
-@keyframes fall{to{transform:translate(var(--drift),105vh) rotate(620deg)}}
 @media(max-width:620px){.hero{min-height:83svh}.hero-photo{object-position:51% 35%}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery a:last-child{grid-column:1/-1}.gallery a:last-child img{object-fit:contain;background:#240e15;aspect-ratio:5/4}.spark{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .wishes{padding:3.5rem 1rem;background:var(--paper)}
 .wishes ul{max-width:690px;margin:0 auto;padding:0;list-style:none;display:grid;gap:.75rem}
 .wishes li{padding:.85rem 1rem;border-left:3px solid #a65158;background:#fff8eb;line-height:1.5}
 .music-status{position:fixed;bottom:3.8rem;right:1rem;z-index:2;margin:0;max-width:calc(100vw - 2rem);padding:.55rem .8rem;background:var(--wine);color:var(--cream);border-radius:6px}
+
+.flower-shower{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.flower-shower > span{position:absolute;top:-42px;left:var(--x);width:var(--size);height:var(--size);animation:flower-fall var(--duration) var(--delay) linear infinite}
+.flower-shower i{display:block;width:100%;height:100%;background-image:url("photos/flower-sprites.webp");background-repeat:no-repeat;background-size:200% 200%;filter:drop-shadow(1px 2px 2px #3e0d2360);animation:flower-turn var(--duration) var(--delay) linear infinite}
+.rose-red{background-position:0 0}
+.rose-pink{background-position:100% 0}
+.marigold{background-position:0 100%}
+.jasmine{background-position:100% 100%}
+@keyframes flower-fall{0%{transform:translate3d(0,0,0)}35%{transform:translate3d(var(--drift),38vh,0)}70%{transform:translate3d(0,76vh,0)}100%{transform:translate3d(var(--drift),calc(100vh + 88px),0)}}
+@keyframes flower-turn{from{transform:rotate(0) rotateY(0)}to{transform:rotate(var(--spin)) rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){.flower-shower,#celebrate{display:none}}

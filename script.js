@@ -34,31 +34,58 @@ song.querySelector('source').addEventListener('error', () => {
   showMusicStatus('The song could not load. Refresh the page and try again.');
 });
 
-function celebrate() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelector('.confetti')?.remove();
-  const shower = document.createElement('div');
-  shower.className = 'confetti';
-  shower.setAttribute('aria-hidden', 'true');
-  const colors = ['#edc891', '#f49dac', '#fff3dc', '#dc876c'];
-  for (let i = 0; i < 45; i++) {
-    const petal = document.createElement('i');
-    petal.style.setProperty('--x', Math.random() * 100 + '%');
-    petal.style.setProperty('--c', colors[i % colors.length]);
-    petal.style.setProperty('--t', 2 + Math.random() * 1.8 + 's');
-    petal.style.setProperty('--d', Math.random() * .65 + 's');
-    petal.style.setProperty('--drift', Math.random() * 100 - 50 + 'px');
-    shower.append(petal);
+const flowerButton = document.querySelector('#celebrate');
+const flowerLabel = document.querySelector('#flower-label');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let flowerShower;
+let previewTimer;
+
+function stopFlowerShower() {
+  clearTimeout(previewTimer);
+  flowerShower?.remove();
+  flowerShower = null;
+  flowerButton.setAttribute('aria-pressed', 'false');
+  flowerLabel.textContent = 'Shower flowers';
+}
+
+function startFlowerShower() {
+  if (reducedMotion.matches || flowerShower) return;
+  flowerShower = document.createElement('div');
+  flowerShower.className = 'flower-shower';
+  flowerShower.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 48; i++) {
+    const flake = document.createElement('span');
+    const bloom = document.createElement('i');
+    const variety = i % 8;
+    bloom.className = variety < 3 ? 'rose-red' : variety < 6 ? 'rose-pink' : variety === 6 ? 'marigold' : 'jasmine';
+    const duration = 5.5 + Math.random() * 4.5;
+    flake.style.setProperty('--x', (i + Math.random()) / 48 * 100 + '%');
+    flake.style.setProperty('--size', 15 + Math.random() * 25 + 'px');
+    flake.style.setProperty('--duration', duration + 's');
+    flake.style.setProperty('--delay', -Math.random() * duration + 's');
+    flake.style.setProperty('--drift', (Math.random() * 140 - 70) + 'px');
+    flake.style.setProperty('--spin', (Math.random() < .5 ? -1 : 1) * (240 + Math.random() * 260) + 'deg');
+    flake.append(bloom);
+    flowerShower.append(flake);
   }
-  document.body.append(shower);
-  setTimeout(() => shower.remove(), 4600);
+  document.body.append(flowerShower);
+  flowerButton.setAttribute('aria-pressed', 'true');
+  flowerLabel.textContent = 'Stop flowers';
 }
 
 document.querySelector('#open').addEventListener('click', () => {
   playSong();
-  celebrate();
+  if (flowerShower || reducedMotion.matches) return;
+  startFlowerShower();
+  previewTimer = setTimeout(stopFlowerShower, 4800);
 });
-document.querySelector('#celebrate').addEventListener('click', celebrate);
+flowerButton.addEventListener('click', () => {
+  if (flowerShower) stopFlowerShower();
+  else startFlowerShower();
+});
+reducedMotion.addEventListener('change', event => {
+  if (event.matches) stopFlowerShower();
+});
 
 const viewer = document.querySelector('#viewer');
 const slides = [...document.querySelectorAll('.gallery a')];
